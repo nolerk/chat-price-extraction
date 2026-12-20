@@ -1,0 +1,12 @@
+data/
+*.csv
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
+outputs/
+cache/
+answer*.csv
+catboost_info/
+/models/
