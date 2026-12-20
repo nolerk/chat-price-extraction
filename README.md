@@ -91,29 +91,29 @@ CSV → диалоги → кандидаты ─┬→ CatBoost ─────
 ## Структура
 
 ```
-src/pricex/            весь код решения
-  runner.py            пресеты моделей, общий train / predict, аргументы скриптов
-  candgen/             генерация кандидатов
-    regex.py           кандидаты-спаны цены из регулярок (покрытие эталона 99,3 %)
-    gliner.py          кандидаты и оценки от GLiNER, нужен gliner
-  models/              модели и ансамбль
-    features.py        признаки кандидатов (контекст, форма, значение, позиция)
-    ranker.py          CatBoost над кандидатами
-    qa.py              extractive QA (ruBERT, xlm-r), нужен torch
-    llm.py             LoRA-дообучение Qwen: выбор кандидата из списка, нужен torch
-    ensemble.py        стекинг моделей
-  utils/               общее
-    paths.py           пути к data/, outputs/, models/, cache/
-    data.py            загрузка, дедупликация, склейка диалога «[B] …\n[S] …»
-    metric.py          метрика Stepik (F1 по вертикалям, макро), разбор ошибок FP/FN/wrong/boundary
-    select.py          выбор лучшего кандидата, пороги по вертикалям, честная 2-fold оценка
-    submit.py          запись и проверка answer.csv
-    device.py          выбор устройства: cpu, cuda, конкретные GPU
-    outputs.py         общий хвост моделей: метрика на val, пороги, файлы cands_/answer_/metrics_
-scripts/               точки входа: train.py, predict.py, ensemble.py, devices.py, score.py
-tests/                 тесты метрики, кандидатов, формата answer.csv
-models/                обученные модели (не в git)
-outputs/               оценки кандидатов и метрики моделей (не в git)
+src/pricex/
+  runner.py         настройки моделей, обучение и предсказание
+  candgen/          поиск кандидатов в цены
+    regex.py        регулярными выражениями
+    gliner.py       моделью GLiNER
+  models/           модели и ансамбль
+    features.py     признаки кандидатов для CatBoost
+    ranker.py       CatBoost
+    qa.py           модели «вопрос-ответ» (ruBERT, xlm-r)
+    llm.py          Qwen с дообучением LoRA
+    ensemble.py     объединение моделей в итоговый ответ
+  utils/            общий код
+    paths.py        пути к папкам
+    data.py         чтение данных
+    metric.py       метрика соревнования
+    select.py       выбор ответа и порогов
+    submit.py       запись и проверка answer.csv
+    device.py       выбор CPU или видеокарты
+    outputs.py      сохранение результатов модели
+scripts/            запуск: обучение, предсказание, ансамбль, проверка устройств, оценка
+tests/              тесты
+models/             обученные модели (не в git)
+outputs/            результаты моделей (не в git)
 ```
 
 ## Запуск
